@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Attendance</title>
+<style>
+body {
+    background: #121212;
+    color: white;
+    text-align: center;
+}
+
+img {
+    border: 3px solid white;
+    width: 500px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Live Face Recognition Attendance</h1>
+
+<img src="{{ url_for('video') }}">
+
+<h2>Attendance</h2>
+
+<table border="1" style="margin:auto;">
+<tr>
+<th>Name</th>
+<th>Date</th>
+<th>Time</th>
+</tr>
+
+{% for row in attendance %}
+<tr>
+<td>{{ row.split(',')[0] }}</td>
+<td>{{ row.split(',')[1] }}</td>
+<td>{{ row.split(',')[2] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
